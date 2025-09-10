@@ -13,10 +13,12 @@
 #define __SENSOR__
 
 #include "Arduino.h"
+#if defined(ESP32) || defined(ARDUINO_ARCH_ESP32)
 #include "driver/i2s_pdm.h"
 #include "driver/i2s_std.h"
 #include "driver/i2s_common.h"
 #include "driver/gpio.h"
+#endif
 
 class Microphone
 {
@@ -48,12 +50,15 @@ private:
     void processAudio(int16_t* data, size_t samples);
 
     // ---- State ----
+    #if defined(ESP32) || defined(ARDUINO_ARCH_ESP32)
     i2s_chan_config_t chan_cfg;
     i2s_chan_handle_t rx_handle = nullptr;
+    i2s_data_bit_width_t currentBitDepth   = I2S_DATA_BIT_WIDTH_16BIT;
+    #endif
 
     int currentSampleRate = 16000;
-    i2s_data_bit_width_t currentBitDepth   = I2S_DATA_BIT_WIDTH_16BIT;
     float softwareGain    = 1.0f;
+    uint8_t currentBitDepth;
 
     bool hpfEnabled       = false;
     float hpfState        = 0.0f;
