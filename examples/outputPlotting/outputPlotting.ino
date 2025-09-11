@@ -10,7 +10,7 @@
  *
  * @authors     Josip Šimun Kuči @ soldered.com
  ***************************************************/
-#include "Soldered-Microphone-SPK0641HT"
+#include "Soldered-Microphone-SPK0641HT.h"
 
 // Pin config (adjust for your wiring)
 constexpr int PDM_CLK = 4;

@@ -12,7 +12,7 @@
  ***************************************************/
 
 #include <Arduino.h>
-#include "Soldered-Microphone-SPK0641HT"
+#include "Soldered-Microphone-SPK0641HT.h"
 #include "SdFat.h"  // Advanced SD card library for ESP32
 
 // Pin configuration - adjust these for your specific ESP32 board

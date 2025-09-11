@@ -12,7 +12,7 @@
  ***************************************************/
 
 #include <SD.h>
-#include "Soldered-Microphone-SPK0641HT"
+#include "Soldered-Microphone-SPK0641HT.h"
 
 // Pin configuration - change these if using different pins
 constexpr int PDM_CLK = 4;    // PDM clock pin connected to microphone
