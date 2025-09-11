@@ -1,7 +1,7 @@
 /**
  **************************************************
  *
- * @file        Generic-easyC-SOLDERED-rp2350.cpp
+ * @file        Soldered-Microphone-RP.cpp
  * @brief       RP2350 adaptation of Microphone class using PDM
  *
  * @copyright   GNU GPL v3.0
