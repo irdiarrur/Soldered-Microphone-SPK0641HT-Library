@@ -153,7 +153,7 @@ class Microphone
     i2s_chan_handle_t rx_handle = nullptr;                           ///< I2S channel handle for ESP32
     i2s_data_bit_width_t currentBitDepth = I2S_DATA_BIT_WIDTH_16BIT; ///< Current bit depth for ESP32
 #else
-    uint8_t currentBitDepth;       ///< Current bit depth (8, 16, 24, or 32 bits)
+    uint8_t currentBitDepth; ///< Current bit depth (8, 16, 24, or 32 bits)
 #endif
 
     int currentSampleRate = 16000; ///< Current sample rate in Hz
@@ -165,4 +165,3 @@ class Microphone
 };
 
 #endif
-
