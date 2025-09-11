@@ -1,5 +1,16 @@
-#include <Arduino.h>
-#include "Soldered-Microphone.h"
+/**
+ **************************************************
+ *
+ * @file        outputPlotting.ino
+ * 
+ * @brief       Example showing how to Initialize a microphone and show the values
+ *              sampled from it on the Serial plotter
+ *
+ * @link        solde.red/333357
+ *
+ * @authors     Josip Šimun Kuči @ soldered.com
+ ***************************************************/
+#include "Soldered-Microphone-SPK0641HT"
 
 // Pin config (adjust for your wiring)
 constexpr int PDM_CLK = 4;
@@ -10,7 +21,8 @@ Microphone mic;
 void setup() {
   Serial.begin(115200);
   
-  // Start microphone
+  // Start microphone at sample rate of 16kHz, 16 bit depth and 512 byte 
+  // buffer size
   mic.begin(PDM_DIN, PDM_CLK, 16000, 16, 512);
   
   // Optional processing config
