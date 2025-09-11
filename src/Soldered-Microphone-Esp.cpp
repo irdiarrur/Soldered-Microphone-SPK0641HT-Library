@@ -65,23 +65,6 @@ void Microphone::begin(uint8_t dataPin, uint8_t clockPin, int sampleRate, uint8_
 
 // --------------------- Data Access -------------------------
 
-/**
- * @brief Check if audio data is available
- *
- * @return true if data is available, false otherwise
- */
-bool Microphone::available()
-{
-    size_t bytes_read = 0;
-    uint8_t dummy[4];                                                                  // small probe buffer
-    esp_err_t err = i2s_channel_read(rx_handle, dummy, sizeof(dummy), &bytes_read, 0); // 0 ms timeout
-    if (err == ESP_OK && bytes_read > 0)
-    {
-        // Optionally push back bytes into your own buffer if you want
-        return true;
-    }
-    return false;
-}
 
 /**
  * @brief Read audio samples in blocking mode
