@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['naziv_20proizvoda_20arduino_20library_0',['NAZIV PROIZVODA Arduino library',['../index.html',1,'']]]
+  ['soldered_20microphone_20spk0641ht_20library_0',['Soldered Microphone SPK0641HT Library',['../index.html',1,'']]],
+  ['spk0641ht_20library_1',['Soldered Microphone SPK0641HT Library',['../index.html',1,'']]]
 ];

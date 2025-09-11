@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['initializenative_0',['initializeNative',['../class_easy_c.html#a48c8aa55d48ef0cc11047cab0735c998',1,'EasyC']]]
+  ['microphone_0',['Microphone',['../class_microphone.html',1,'']]],
+  ['microphone_20spk0641ht_20library_1',['Soldered Microphone SPK0641HT Library',['../index.html',1,'']]]
 ];

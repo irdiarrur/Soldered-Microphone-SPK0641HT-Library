@@ -1,6 +1,5 @@
 var class_microphone =
 [
-    [ "available", "class_microphone.html#af3b14b4e88c3bab97beb47d476e9eb16", null ],
     [ "begin", "class_microphone.html#af1ab2bdb691a593bd90431736066ba01", null ],
     [ "dbfs", "class_microphone.html#a27b7f35456a56cb28f4545b0d980f6fd", null ],
     [ "peak", "class_microphone.html#a85b6bd64bb2563d70f22451fc65738d2", null ],

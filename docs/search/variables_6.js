@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['native_0',['native',['../class_easy_c.html#abb766b60f26778dbc64e8792fd754729',1,'EasyC']]]
+  ['softwaregain_0',['softwareGain',['../class_microphone.html#abdb76a699a77cf1cf953187647918ff0',1,'Microphone']]]
 ];

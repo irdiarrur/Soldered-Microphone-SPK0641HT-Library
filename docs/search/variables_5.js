@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['hpfenabled_0',['hpfEnabled',['../class_microphone.html#a0b5772e8ddf91bc2467dce56022db9e8',1,'Microphone']]],
-  ['hpfstate_1',['hpfState',['../class_microphone.html#a0a203d8cff1091222c8defce19c5c122',1,'Microphone']]]
+  ['rx_5fhandle_0',['rx_handle',['../class_microphone.html#a27f3322dec6f266456d3a8c92dc64f91',1,'Microphone']]]
 ];
