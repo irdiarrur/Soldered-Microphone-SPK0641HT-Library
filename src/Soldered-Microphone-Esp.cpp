@@ -9,11 +9,19 @@
  * @authors     @ soldered.com
  ***************************************************/
 
-
-#include "Soldered-Microphone.h"
+#include "Soldered-Microphone-SPK0641HT.h"
 
 #if defined(ESP32) || defined(ARDUINO_ARCH_ESP32)
 
+/**
+ * @brief Initialize the PDM microphone for ESP32
+ * 
+ * @param dataPin Pin number for PDM data
+ * @param clockPin Pin number for PDM clock
+ * @param sampleRate Desired sample rate in Hz
+ * @param bitDepth Bit depth (8, 16, 24, or 32 bits)
+ * @param bufferSize Size of the PDM buffer (not used in this implementation)
+ */
 void Microphone::begin(uint8_t dataPin, uint8_t clockPin,
                        int sampleRate, uint8_t bitDepth, uint16_t bufferSize)
 {
@@ -21,6 +29,7 @@ void Microphone::begin(uint8_t dataPin, uint8_t clockPin,
     chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
     ESP_ERROR_CHECK(i2s_new_channel(&chan_cfg, NULL, &rx_handle));
 
+    // Convert bit depth to I2S format
     switch(bitDepth)
     {
         case 8:
@@ -48,9 +57,11 @@ void Microphone::begin(uint8_t dataPin, uint8_t clockPin,
         },
     };
 
+    // Initialize and enable the PDM RX channel
     ESP_ERROR_CHECK(i2s_channel_init_pdm_rx_mode(rx_handle, &pdm_cfg));
     ESP_ERROR_CHECK(i2s_channel_enable(rx_handle));
 
+    // Set initial state variables
     currentSampleRate = sampleRate;
     softwareGain      = 1.0f;
     hpfEnabled        = false;
@@ -59,6 +70,11 @@ void Microphone::begin(uint8_t dataPin, uint8_t clockPin,
 
 // --------------------- Data Access -------------------------
 
+/**
+ * @brief Check if audio data is available
+ * 
+ * @return true if data is available, false otherwise
+ */
 bool Microphone::available()
 {
     size_t bytes_read = 0;
@@ -71,6 +87,13 @@ bool Microphone::available()
     return false;
 }
 
+/**
+ * @brief Read audio samples in blocking mode
+ * 
+ * @param dst Destination buffer for audio samples
+ * @param samples Number of samples to read
+ * @return size_t Number of samples actually read
+ */
 size_t Microphone::read(int16_t* dst, size_t samples)
 {
     size_t bytes_read = 0;
@@ -85,6 +108,13 @@ size_t Microphone::read(int16_t* dst, size_t samples)
     return gotSamples;
 }
 
+/**
+ * @brief Read audio samples in non-blocking mode
+ * 
+ * @param dst Destination buffer for audio samples
+ * @param samples Number of samples to read
+ * @return size_t Number of samples actually read
+ */
 size_t Microphone::readNonBlocking(int16_t* dst, size_t samples)
 {
     size_t bytes_read = 0;
@@ -102,11 +132,21 @@ size_t Microphone::readNonBlocking(int16_t* dst, size_t samples)
 
 // --------------------- Controls -------------------------
 
+/**
+ * @brief Get the current sample rate
+ * 
+ * @return int Current sample rate in Hz
+ */
 int Microphone::sampleRate() const
 {
     return currentSampleRate;
 }
 
+/**
+ * @brief Set the sample rate
+ * 
+ * @param sr New sample rate in Hz
+ */
 void Microphone::setSampleRate(int sr)
 {
     // Reconfigure I²S with new sample rate (if valid)
@@ -125,12 +165,22 @@ void Microphone::setSampleRate(int sr)
     currentSampleRate = sr;
 }
 
+/**
+ * @brief Enable or disable the high-pass filter
+ * 
+ * @param enable True to enable HPF, false to disable
+ */
 void Microphone::setHPF(bool enable)
 {
     hpfEnabled = enable;
     hpfState = 0.0f; // reset
 }
 
+/**
+ * @brief Set the software gain
+ * 
+ * @param gain Gain value
+ */
 void Microphone::setGain(float gain)
 {
     softwareGain = gain;
@@ -138,6 +188,13 @@ void Microphone::setGain(float gain)
 
 // --------------------- DSP / Utils -------------------------
 
+/**
+ * @brief Calculate RMS (Root Mean Square) value of audio data
+ * 
+ * @param data Pointer to audio data
+ * @param samples Number of samples to process
+ * @return float RMS value normalized to 0.0-1.0 range
+ */
 float Microphone::rms(const int16_t* data, size_t samples)
 {
     double sum = 0;
@@ -147,6 +204,13 @@ float Microphone::rms(const int16_t* data, size_t samples)
     return sqrt(sum / samples) / 32768.0f; // normalize
 }
 
+/**
+ * @brief Find the peak amplitude in audio data
+ * 
+ * @param data Pointer to audio data
+ * @param samples Number of samples to process
+ * @return int16_t Peak amplitude value
+ */
 int16_t Microphone::peak(const int16_t* data, size_t samples)
 {
     int16_t peakVal = 0;
@@ -157,6 +221,13 @@ int16_t Microphone::peak(const int16_t* data, size_t samples)
     return peakVal;
 }
 
+/**
+ * @brief Calculate dBFS (decibels relative to full scale)
+ * 
+ * @param data Pointer to audio data
+ * @param samples Number of samples to process
+ * @return float dBFS value
+ */
 float Microphone::dbfs(const int16_t* data, size_t samples)
 {
     float r = rms(data, samples);
@@ -165,6 +236,14 @@ float Microphone::dbfs(const int16_t* data, size_t samples)
 
 // --------------------- Internal -------------------------
 
+/**
+ * @brief Process audio data with DSP effects
+ * 
+ * Applies high-pass filtering and gain
+ * 
+ * @param data Pointer to audio data
+ * @param samples Number of samples to process
+ */
 void Microphone::processAudio(int16_t* data, size_t samples)
 {
     for (size_t i = 0; i < samples; i++) {
@@ -187,6 +266,5 @@ void Microphone::processAudio(int16_t* data, size_t samples)
         data[i] = (int16_t)x;
     }
 }
-
 
 #endif
