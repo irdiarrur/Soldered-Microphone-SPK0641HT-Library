@@ -4,7 +4,7 @@
 [![Arduino Library Manager Compatibility](https://github.com/SolderedElectronics/Soldered-Microphone-SPK0641HT-Library/actions/workflows/arduino_lint.yml/badge.svg?branch=dev)](https://github.com/SolderedElectronics/Soldered-Microphone-SPK0641HT-Library/actions/workflows/arduino_lint.yml)
 
 
-| ![Microphone SPK0641HT4H-1 Breakout](https://upload.wikimedia.org/wikipedia/commons/8/8f/Example_image.svg) |
+| ![Microphone SPK0641HT4H-1 Breakout](https://soldered.com/cdn/shop/files/333357_featured-photo_2d79f1.png) |
 | :------------------------------------------------------------------------------------: |
 |                      [Microphone SPK0641HT4H-1 Breakout](https://www.solde.red/333357)                      |
 
